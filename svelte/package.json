@@ -27,7 +27,7 @@
 		"esbuild-svelte": "^0.9.4",
 		"five-server": "^0.5.0",
 		"lodash": "^4.17.23",
-		"node-notifier": "^10.0.1",
+		"node-notifier": "^12.1.0",
 		"parse5": "^8.1.1",
 		"prettier": "^2.8.8",
 		"svelte": "^5.55.9",
