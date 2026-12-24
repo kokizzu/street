@@ -66,7 +66,7 @@ check_go_min golang.org/x/crypto v0.53.0
 check_go_min golang.org/x/image v0.18.0
 
 check_package_lock_min() {
-  local file package min versions
+  local file package min version
   file="$1"
   package="$2"
   min="$3"
@@ -74,7 +74,11 @@ check_package_lock_min() {
   while IFS= read -r version; do
     [[ -n "$version" ]] || continue
     check_min_version "$file node_modules/$package" "$version" "$min"
-  done < <(jq -r --arg package "node_modules/$package" '.packages[$package].version // empty' "$file")
+  done < <(jq -r --arg package "node_modules/$package" '
+    .packages | to_entries[]
+    | select(.key == $package or (.key | endswith("/" + $package)))
+    | .value.version // empty
+  ' "$file")
 }
 
 check_pnpm_lock_min() {
@@ -87,10 +91,11 @@ check_pnpm_lock_min() {
     [[ -n "$version" ]] || continue
     check_min_version "$file /$package" "$version" "$min"
   done < <(awk -v package="$package" '
-    $1 ~ "^/" package "@" {
+    /^snapshots:/ { exit }
+    $1 ~ "^/?" package "@" {
       version = $1
-      sub("^/" package "@", "", version)
-      sub(":$", "", version)
+      sub("^/?" package "@", "", version)
+      sub(/[(:].*$/, "", version)
       print version
     }
   ' "$file")
@@ -130,10 +135,12 @@ check_js_min() {
   check_yarn_lock_min svelte/yarn.lock "$package" "$min"
 }
 
+check_js_min domutils 4.1.0
 check_js_min esbuild 0.28.1
 check_js_min fast-uri 3.1.1
 check_js_min form-data 4.0.6
 check_js_min qs 6.14.1
+check_js_min semver 7.8.6
 check_js_min uuid 11.1.1
 check_js_min ws 8.21.0
 

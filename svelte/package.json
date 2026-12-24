@@ -25,7 +25,7 @@
 		"chokidar": "^3.6.0",
 		"esbuild": "^0.28.1",
 		"esbuild-svelte": "^0.9.4",
-		"five-server": "^0.5.0",
+		"five-server": "^0.6.2",
 		"lodash": "^4.17.23",
 		"node-notifier": "^12.1.0",
 		"parse5": "^8.1.1",
@@ -38,6 +38,7 @@
 		"ajv": "8.18.0",
 		"body-parser": "2.4.0",
 		"css-what": "^8.1.0",
+		"domutils": "^4.1.2",
 		"fast-uri": "^3.1.9",
 		"follow-redirects": "^1.16.3",
 		"form-data": "^4.0.6",
@@ -51,6 +52,7 @@
 		"ajv": "8.18.0",
 		"body-parser": "2.4.0",
 		"css-what": "^8.1.0",
+		"domutils": "^4.1.2",
 		"fast-uri": "^3.1.9",
 		"follow-redirects": "^1.16.3",
 		"form-data": "^4.0.6",
@@ -65,23 +67,5 @@
 		"trailingComma": "es5",
 		"printWidth": 120,
 		"arrowParens": "avoid"
-	},
-	"pnpm": {
-		"overrides": {
-			"ajv": "8.18.0",
-			"body-parser": "2.4.0",
-			"css-what": "^8.1.0",
-			"fast-uri": "^3.1.9",
-			"follow-redirects": "^1.16.3",
-			"form-data": "^4.0.6",
-			"glob": "^14.0.9",
-			"qs": "^6.17.0",
-			"uuid": "^11.1.1",
-			"ws": "^8.23.4"
-		},
-		"onlyBuiltDependencies": [
-			"esbuild",
-			"svelte-preprocess"
-		]
 	}
 }

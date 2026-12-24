@@ -1,0 +1,16 @@
+overrides:
+  ajv: 8.18.0
+  body-parser: 2.4.0
+  css-what: ^8.1.0
+  domutils: ^4.1.2
+  fast-uri: ^3.1.9
+  follow-redirects: ^1.16.3
+  form-data: ^4.0.6
+  glob: ^14.0.9
+  picomatch: ^2.3.2
+  qs: ^6.17.0
+  uuid: ^11.1.1
+  ws: ^8.23.4
+allowBuilds:
+  esbuild: true
+  svelte-preprocess: true
